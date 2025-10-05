@@ -1,0 +1,66 @@
+/* CarbonLens Content Script Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.carbonlens-badge {
+  font-family: 'Inter', sans-serif;
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.carbonlens-badge-header:hover {
+  background: linear-gradient(135deg, #388E3C 0%, #5CB85C 100%) !important;
+}
+
+.carbonlens-badge-header .expand-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.eco-choice-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.eco-choice-btn:active {
+  transform: translateY(0);
+}
+
+/* Ensure the badge doesn't interfere with page layout */
+#carbonlens-badge-container {
+  pointer-events: auto;
+  position: fixed !important;
+  z-index: 2147483647 !important;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .carbonlens-badge {
+    max-width: 280px !important;
+    right: 10px !important;
+    top: 10px !important;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .carbonlens-badge-content {
+    background: #1a1a1a !important;
+    color: #ffffff !important;
+  }
+  
+  .carbonlens-badge-content > div {
+    background: #2a2a2a !important;
+    color: #ffffff !important;
+  }
+}
